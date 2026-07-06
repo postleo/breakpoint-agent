@@ -9,6 +9,13 @@ const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY)
 // Model configuration
 const MODEL_NAME = 'gemini-3-flash-preview'
 
+// Whether the AI layer is usable (an API key is configured). Callers can use
+// this to skip AI calls and fall back to deterministic output instead of
+// incurring slow retry loops when no key is present.
+export function isAIAvailable() {
+  return Boolean(process.env.GEMINI_API_KEY)
+}
+
 // Get Gemini model instance
 export function getModel(config = {}) {
   const defaultConfig = {

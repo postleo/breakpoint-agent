@@ -1,12 +1,6 @@
 import express from 'express'
-import fs from 'fs/promises'
-import path from 'path'
-import { fileURLToPath } from 'url'
+import { readSessions } from '../core/sessionStore.js'
 import { generateChatResponse, generateStreamingChatResponse } from '../ai/chatHandler.js'
-
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
-const STORAGE_PATH = path.join(__dirname, '../storage/sessions.json')
 
 const router = express.Router()
 
@@ -24,9 +18,8 @@ router.post('/', async (req, res, next) => {
       })
     }
 
-    // Load sessions
-    const data = await fs.readFile(STORAGE_PATH, 'utf-8')
-    const sessions = JSON.parse(data)
+    // Load sessions from the shared store
+    const sessions = await readSessions()
 
     if (streaming) {
       // Streaming response for typewriter effect

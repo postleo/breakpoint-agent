@@ -1,38 +1,5 @@
-import fs from 'fs/promises'
-import path from 'path'
-import { fileURLToPath } from 'url'
-import { generateScenarios } from '../services/scenarioEngine.js'
-import { calculateAllProjections, getProjectionSummary } from '../services/projectionCalculator.js'
-import { calculateBreakEven, getFinancialHealth } from '../services/breakEvenCalculator.js'
-import { calculateLTV, calculateLTVtoCACRatio } from '../utils/formulas.js'
-import { rankVulnerabilities, getVulnerabilitySummary } from '../services/vulnerabilityRanker.js'
-import { generateExecutiveSummary, generateFallbackSummary } from '../ai/summaryGenerator.js'
-import { generateAllVulnerabilityNarratives, enrichVulnerabilities } from '../ai/vulnerabilityNarrator.js'
-
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
-const STORAGE_PATH = path.join(__dirname, '../storage/sessions.json')
-
-// Read sessions from file
-async function readSessions() {
-  try {
-    const data = await fs.readFile(STORAGE_PATH, 'utf-8')
-    return JSON.parse(data)
-  } catch (error) {
-    // If file doesn't exist or is invalid, return empty array
-    return []
-  }
-}
-
-// Write sessions to file
-async function writeSessions(sessions) {
-  await fs.writeFile(STORAGE_PATH, JSON.stringify(sessions, null, 2), 'utf-8')
-}
-
-// Generate unique ID
-function generateId() {
-  return `analysis-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`
-}
+import { runAnalysis } from '../core/analysisEngine.js'
+import { readSessions, getSession, updateSession } from '../core/sessionStore.js'
 
 export async function createAnalysis(req, res, next) {
   try {
@@ -45,101 +12,21 @@ export async function createAnalysis(req, res, next) {
       })
     }
 
-    // Generate scenarios
-    const scenarios = generateScenarios(inputs)
-
-    // Calculate projections for all scenarios
-    const scenariosWithProjections = calculateAllProjections(scenarios)
-
-    // Calculate break-even and metrics for each scenario
-    const results = scenariosWithProjections.map(scenario => {
-      const breakEven = calculateBreakEven(scenario.monthlyData, inputs.currentRunway)
-      const summary = getProjectionSummary(scenario.monthlyData)
-      const ltv = calculateLTV(scenario.inputs.pricing, scenario.inputs.monthlyChurn)
-      const ltvCac = calculateLTVtoCACRatio(ltv, scenario.inputs.cac)
-      const health = getFinancialHealth(breakEven, ltvCac, summary.netMargin)
-
-      return {
-        ...scenario,
-        breakEven,
-        ltvCac: ltvCac.toFixed(1) + ':1',
-        health,
-        ...summary
-      }
-    })
-
-    // Calculate vulnerability ranking
-    const baseScenario = results.find(s => s.isBase)
-    const vulnerabilities = rankVulnerabilities(
-      baseScenario,
-      baseScenario.breakEven,
-      inputs,
-      confidence
-    )
-
-    const vulnerabilitySummary = getVulnerabilitySummary(vulnerabilities)
-
-    // Generate AI executive summary
-    let executiveSummary
-    try {
-      const summaryResult = await generateExecutiveSummary({
-        inputs,
-        scenarios: results,
-        vulnerabilities
-      })
-
-      executiveSummary = summaryResult.success
-        ? summaryResult.data
-        : generateFallbackSummary({ scenarios: results, vulnerabilities })
-    } catch (summaryErr) {
-      console.error('Summary generation failed:', summaryErr)
-      try {
-        executiveSummary = generateFallbackSummary({ scenarios: results, vulnerabilities })
-      } catch {
-        executiveSummary = 'Analysis complete. Review your scenarios below.'
-      }
-    }
-
-    // Create analysis session
-    const analysisId = generateId()
-
-    // Generate AI narratives for top vulnerabilities (async, doesn't block response)
-    generateAllVulnerabilityNarratives(vulnerabilities, inputs, baseScenario.breakEven)
-      .then(narratives => {
-        const enrichedVulns = enrichVulnerabilities(vulnerabilities, narratives)
-        readSessions().then(sessions => {
-          const sessionIndex = sessions.findIndex(s => s.id === analysisId)
-          if (sessionIndex !== -1) {
-            sessions[sessionIndex].vulnerabilities = enrichedVulns
-            writeSessions(sessions)
-          }
-        })
-      })
-      .catch(err => console.error('Vulnerability narrative generation failed:', err))
-    const session = {
-      id: analysisId,
+    // Run the shared pipeline. Narratives are generated in the background
+    // (async) so the response stays fast, matching the original behaviour.
+    const session = await runAnalysis({
       inputs,
       confidence,
-      scenarios: results,
-      vulnerabilities,
-      vulnerabilitySummary,
-      executiveSummary,
-      status: 'completed',
-      createdAt: new Date().toISOString(),
-      lastModified: new Date().toISOString()
-    }
-
-    // Save to storage
-    const sessions = await readSessions()
-    sessions.push(session)
-    await writeSessions(sessions)
+      persist: true,
+      enrichNarratives: 'async'
+    })
 
     res.json({
       success: true,
       data: {
-        analysisId,
+        analysisId: session.id,
         status: 'completed',
-        scenarioCount: results.length
+        scenarioCount: session.scenarios.length
       }
     })
   } catch (error) {
@@ -150,8 +37,7 @@ export async function createAnalysis(req, res, next) {
 export async function getAnalysis(req, res, next) {
   try {
     const { id } = req.params
-    const sessions = await readSessions()
-    const session = sessions.find(s => s.id === id)
+    const session = await getSession(id)
 
     if (!session) {
       return res.status(404).json({
@@ -207,30 +93,23 @@ export async function saveSession(req, res, next) {
     const { id } = req.params
     const { results, businessName } = req.body
 
-    const sessions = await readSessions()
-    const sessionIndex = sessions.findIndex(s => s.id === id)
-
-    if (sessionIndex === -1) {
+    const existing = await getSession(id)
+    if (!existing) {
       return res.status(404).json({
         success: false,
         error: { message: 'Session not found' }
       })
     }
 
-    // Update session with results
-    sessions[sessionIndex] = {
-      ...sessions[sessionIndex],
+    const updated = await updateSession(id, {
       results,
-      businessName: businessName || sessions[sessionIndex].businessName,
-      status: 'completed',
-      lastModified: new Date().toISOString()
-    }
-
-    await writeSessions(sessions)
+      businessName: businessName || existing.businessName,
+      status: 'completed'
+    })
 
     res.json({
       success: true,
-      data: sessions[sessionIndex]
+      data: updated
     })
   } catch (error) {
     next(error)

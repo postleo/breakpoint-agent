@@ -1,11 +1,5 @@
 import express from 'express'
-import fs from 'fs/promises'
-import path from 'path'
-import { fileURLToPath } from 'url'
-
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
-const STORAGE_PATH = path.join(__dirname, '../storage/sessions.json')
+import { getSession } from '../core/sessionStore.js'
 
 const router = express.Router()
 
@@ -13,10 +7,7 @@ const router = express.Router()
 router.get('/:analysisId', async (req, res, next) => {
   try {
     const { analysisId } = req.params
-
-    const data = await fs.readFile(STORAGE_PATH, 'utf-8')
-    const sessions = JSON.parse(data)
-    const session = sessions.find(s => s.id === analysisId)
+    const session = await getSession(analysisId)
 
     if (!session) {
       return res.status(404).json({
