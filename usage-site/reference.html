@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reference — BreakPoint Agent Docs</title>
+  <meta name="description" content="Input fields, confidence, what the output means, and troubleshooting for BreakPoint Agent." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="reference">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <span class="blob t" style="width:260px;height:260px;top:-40px;right:8%;"></span>
+      <div class="container">
+        <div class="breadcrumb" data-reveal><a href="index.html">Docs</a> <span>/</span> <span>Reference</span></div>
+        <span class="eyebrow" data-reveal><span class="dot"></span>Reference</span>
+        <h1 data-reveal data-delay="1">Inputs, output &amp; <span class="gradient-text">fixes</span></h1>
+        <p class="lead" data-reveal data-delay="2">The complete field list every channel accepts, what a result actually tells you, and answers to the most common snags.</p>
+        <div class="pill-nav" data-reveal data-delay="3" style="margin-top:26px;">
+          <a href="#inputs">Input reference</a>
+          <a href="#confidence">Confidence</a>
+          <a href="#output">Understanding output</a>
+          <a href="#troubleshooting">Troubleshooting</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- INPUTS -->
+    <section class="section" id="inputs" style="padding-top:24px;">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow"><span class="dot"></span>Fields</span>
+          <h2>Input reference</h2>
+          <p>Fields marked <span class="req-pill yes">required</span> are needed for a meaningful analysis. Everything else defaults to <code>0</code> (or <code>monthly</code> for billing cycle).</p>
+        </div>
+        <div class="table-wrap" data-reveal>
+          <table>
+            <thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Meaning</th></tr></thead>
+            <tbody>
+              <tr><td><code>businessType</code></td><td>enum</td><td><span class="req-pill yes">yes</span></td><td><code>saas</code>, <code>subscription</code>, <code>ecommerce</code>, <code>physical</code>, <code>marketplace</code>, or <code>other</code>. Drives which stress scenarios are generated.</td></tr>
+              <tr><td><code>pricing</code></td><td>number</td><td><span class="req-pill yes">yes</span></td><td>Revenue per customer per billing cycle</td></tr>
+              <tr><td><code>monthlyChurn</code></td><td>number</td><td><span class="req-pill yes">yes</span></td><td>Percent of customers lost per month (<code>5</code> = 5%)</td></tr>
+              <tr><td><code>cac</code></td><td>number</td><td><span class="req-pill yes">yes</span></td><td>Customer acquisition cost</td></tr>
+              <tr><td><code>fixedCosts</code></td><td>number</td><td><span class="req-pill yes">yes</span></td><td>Fixed monthly costs (rent, salaries, tooling)</td></tr>
+              <tr><td><code>monthlyNewCustomers</code></td><td>number</td><td><span class="req-pill yes">yes</span></td><td>New customers acquired per month</td></tr>
+              <tr><td><code>billingCycle</code></td><td>enum</td><td><span class="req-pill no">no</span></td><td><code>monthly</code> (default) or <code>annual</code></td></tr>
+              <tr><td><code>variableCostPerUnit</code></td><td>number</td><td><span class="req-pill no">no</span></td><td>Cost to serve one customer</td></tr>
+              <tr><td><code>currentRevenue</code></td><td>number</td><td><span class="req-pill no">no</span></td><td>Starting MRR</td></tr>
+              <tr><td><code>currentCustomers</code></td><td>number</td><td><span class="req-pill no">no</span></td><td>Customers you already have</td></tr>
+              <tr><td><code>currentRunway</code></td><td>number</td><td><span class="req-pill no">no</span></td><td>Months of cash remaining</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONFIDENCE -->
+    <section class="section" id="confidence" style="padding-top:0;">
+      <div class="container">
+        <div class="card" data-reveal>
+          <span class="eyebrow cool"><span class="dot"></span>Optional weighting</span>
+          <h3 style="margin:14px 0 10px;">Confidence</h3>
+          <p style="max-width:720px;">A map of field name → <code>high</code> · <code>mid</code> · <code>low</code>. Low-confidence assumptions are weighted as more concerning in the vulnerability ranking; high-confidence ones are down-weighted. Supported via the JSON file (CLI) and the API body.</p>
+          <div class="code-block" style="margin-top:18px;max-width:420px;">
+            <div class="code-head"><span class="label"><span class="dot"></span>confidence</span></div>
+<pre><code>{
+  <span class="tok-key">"pricing"</span>: <span class="tok-s">"high"</span>,
+  <span class="tok-key">"monthlyChurn"</span>: <span class="tok-s">"low"</span>,
+  <span class="tok-key">"cac"</span>: <span class="tok-s">"mid"</span>
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUTPUT -->
+    <section class="section" id="output" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow"><span class="dot"></span>Reading results</span>
+          <h2>Understanding the output</h2>
+          <p>Every analysis returns four layers, from hard numbers to narrative.</p>
+        </div>
+        <div class="grid grid-2" style="gap:24px;">
+          <div class="card" data-reveal>
+            <div class="gauge-wrap">
+              <svg class="gauge" viewBox="0 0 120 120">
+                <defs><linearGradient id="g-grad" x1="0" x2="1"><stop offset="0" stop-color="#C75B39"/><stop offset="1" stop-color="#0E9AAA"/></linearGradient></defs>
+                <circle class="track" cx="60" cy="60" r="50" transform="rotate(-90 60 60)"/>
+                <circle class="fill" cx="60" cy="60" r="50" data-pct="66" transform="rotate(-90 60 60)"/>
+              </svg>
+              <div>
+                <h3 style="font-size:1.15rem;">Base case</h3>
+                <p style="font-size:0.92rem;margin-top:4px;">Break-even month (or "never within 24 months"), LTV:CAC, net margin, month-24 MRR, 12-month revenue, and a health rating.</p>
+              </div>
+            </div>
+          </div>
+          <div class="card" data-reveal data-delay="1">
+            <h3 style="font-size:1.15rem;">Scenarios</h3>
+            <p style="font-size:0.94rem;margin-top:8px;">10–15 variants: base, stress tests (churn/CAC up, pricing down), optimistic cases, and combined worst cases. Each has its own 24-month projection and break-even.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;">
+              <span class="badge-chip" style="border-color:var(--terra-200);">Base</span>
+              <span class="badge-chip" style="border-color:var(--terra-200);">Stress</span>
+              <span class="badge-chip" style="border-color:var(--cyan-200);">Optimistic</span>
+              <span class="badge-chip" style="border-color:var(--cyan-200);">Combined</span>
+            </div>
+          </div>
+          <div class="card" data-reveal>
+            <h3 style="font-size:1.15rem;">Vulnerabilities</h3>
+            <p style="font-size:0.94rem;margin-top:8px;">Assumptions ranked by how much a shift moves your break-even, each with an impact level (<strong>High/Medium/Low</strong>) and a plain-English consequence. Items that are both high-impact and low-confidence get <strong>flagged</strong>.</p>
+          </div>
+          <div class="card" data-reveal data-delay="1">
+            <h3 style="font-size:1.15rem;">Executive summary</h3>
+            <p style="font-size:0.94rem;margin-top:8px;">A short narrative — AI-generated when a Gemini key is set, rule-based otherwise. Both are grounded in the same numbers.</p>
+          </div>
+        </div>
+        <div class="note warm" data-reveal style="margin-top:24px;">
+          <svg class="n-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 10l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p>Results are persisted to <code>storage/sessions.json</code> and <strong>shared across all three channels</strong> — an analysis created via the API opens in the CLI, and vice versa.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TROUBLESHOOTING -->
+    <section class="section" id="troubleshooting" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow cool"><span class="dot"></span>Fixes</span>
+          <h2>Troubleshooting</h2>
+          <p>The usual suspects and how to clear them.</p>
+        </div>
+        <div class="table-wrap" data-reveal>
+          <table>
+            <thead><tr><th>Symptom</th><th>Cause / Fix</th></tr></thead>
+            <tbody>
+              <tr><td>"Chat requires GEMINI_API_KEY"</td><td>Set <code>GEMINI_API_KEY</code> in <code>.env</code>. Chat and input-assist are AI-only.</td></tr>
+              <tr><td>Summary looks generic / templated</td><td>Running in deterministic mode (no <code>GEMINI_API_KEY</code>). The numbers are still accurate.</td></tr>
+              <tr><td>API returns <code>401</code> / <code>403</code></td><td><code>API_KEY</code> is set. Send <code>x-api-key</code> or <code>Authorization: Bearer</code> with the correct value.</td></tr>
+              <tr><td>"We've hit our daily analysis capacity"</td><td>Gemini rate limit reached. Analyses still run; AI narratives fall back until it resets.</td></tr>
+              <tr><td>Bot won't start / token error</td><td>Add the token from @BotFather to <code>.env</code> as <code>TELEGRAM_BOT_TOKEN</code>.</td></tr>
+              <tr><td><code>npm run cli</code> ignores my flags</td><td>Add <code>--</code> before the arguments: <code>npm run cli -- analyze --pricing 49</code>.</td></tr>
+              <tr><td>Validation errors on <code>analyze</code></td><td>Provide all required fields (see the input reference) or run <code>node cli/breakpoint.js help</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="cta" data-reveal>
+          <h2 style="color:#fff;">That's the whole toolkit.</h2>
+          <p>Head back to a channel and put your assumptions to the test.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="cli.html">CLI</a>
+            <a class="btn btn-cyan" href="api.html">API</a>
+            <a class="btn btn-on-dark" href="telegram.html">Telegram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <button class="scroll-top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M6 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

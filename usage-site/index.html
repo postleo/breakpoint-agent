@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BreakPoint Agent — Docs</title>
+  <meta name="description" content="Documentation for BreakPoint Agent: an AI engine that stress-tests your business model. Use it via CLI, REST API, or Telegram." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="home">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <span class="blob t" style="width:340px;height:340px;top:-60px;right:-40px;"></span>
+      <span class="blob c" style="width:300px;height:300px;bottom:-80px;left:-60px;animation-delay:-6s;"></span>
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow" data-reveal><span class="dot"></span>Business model stress-testing</span>
+          <h1 data-reveal data-delay="1">Find where your model <span class="gradient-text">breaks</span> — before the market does.</h1>
+          <p class="lead" data-reveal data-delay="2">BreakPoint Agent runs your pricing, churn, CAC and cost assumptions through dozens of scenarios to expose the fragile ones. Reach it three ways — <strong>CLI</strong>, <strong>REST API</strong>, or <strong>Telegram</strong> — all powered by one shared engine.</p>
+          <div class="hero-cta" data-reveal data-delay="3">
+            <a class="btn btn-primary" href="setup.html">Get started
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#methods">Explore access methods</a>
+          </div>
+          <div class="hero-meta" data-reveal data-delay="4">
+            <div class="stat"><div class="num"><span data-count="3">0</span></div><div class="lbl">Access channels</div></div>
+            <div class="stat"><div class="num"><span data-count="15">0</span></div><div class="lbl">Scenarios / run</div></div>
+            <div class="stat"><div class="num"><span data-count="24">0</span></div><div class="lbl">Months projected</div></div>
+            <div class="stat"><div class="num"><span data-count="0" data-prefix="$" data-suffix="">0</span></div><div class="lbl">Deps to run CLI</div></div>
+          </div>
+        </div>
+
+        <!-- Terminal typewriter -->
+        <div data-reveal data-delay="2">
+          <div class="terminal" data-typewriter data-lines='[
+            {"text":"npm run cli -- analyze --businessType saas --pricing 49","cls":"term-cmd","pause":420},
+            {"text":"  --monthlyChurn 5 --cac 200 --fixedCosts 15000","cls":"term-cmd","pause":520},
+            {"instant":true,"html":"<span class=\"term-out\">Running analysis (deterministic mode)...</span>","pause":700},
+            {"instant":true,"html":"<span class=\"term-ok\">✓</span> <span class=\"term-out\">10 scenarios · 24-month projections</span>","pause":260},
+            {"instant":true,"html":"<span class=\"term-out\">Base case break-even: </span><span class=\"term-accent\">Month 18</span>","pause":260},
+            {"instant":true,"html":"<span class=\"term-out\">LTV:CAC: </span><span class=\"term-accent\">4.9:1</span><span class=\"term-out\"> · Health: </span><span class=\"term-accent\">borderline</span>","pause":260},
+            {"instant":true,"html":"<span class=\"term-out\">Top risk: </span><span class=\"term-accent\">Pricing (High impact)</span>","pause":400}
+          ]'>
+            <div class="terminal-bar">
+              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+              <span class="title">breakpoint — zsh</span>
+            </div>
+            <div class="terminal-body">
+              <div class="tw-out"></div><span class="cursor"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- fault line -->
+    <div class="faultline" aria-hidden="true">
+      <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
+        <defs><linearGradient id="fl-grad" x1="0" x2="1"><stop offset="0" stop-color="#C75B39"/><stop offset="1" stop-color="#0E9AAA"/></linearGradient></defs>
+        <path d="M0 20 L 220 20 L 260 8 L 300 32 L 360 12 L 400 20 L 1200 20"/>
+      </svg>
+    </div>
+
+    <!-- ================= WHAT IT DOES ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow cool"><span class="dot"></span>The pipeline</span>
+          <h2>One engine. Every channel gets the same answer.</h2>
+          <p class="lead">Whether you type a command, call the API, or message a bot, your inputs flow through the exact same analysis pipeline — so results never drift between tools.</p>
+        </div>
+
+        <!-- Scenario branch motif -->
+        <div class="card" data-reveal style="padding:38px 30px;">
+          <svg class="branch-viz" data-animate-branch viewBox="0 0 640 260" role="img" aria-label="Pipeline: inputs branch into base, stress, optimistic and combined scenarios">
+            <defs>
+              <linearGradient id="b-terra" x1="0" x2="1"><stop offset="0" stop-color="#DB7752"/><stop offset="1" stop-color="#C75B39"/></linearGradient>
+              <linearGradient id="b-cyan" x1="0" x2="1"><stop offset="0" stop-color="#17AEC2"/><stop offset="1" stop-color="#0E9AAA"/></linearGradient>
+            </defs>
+            <!-- connectors -->
+            <path class="bpath" d="M120 130 C 210 130, 210 40, 300 40" stroke="url(#b-terra)"/>
+            <path class="bpath" d="M120 130 C 210 130, 210 100, 300 100" stroke="url(#b-terra)"/>
+            <path class="bpath" d="M120 130 C 210 130, 210 160, 300 160" stroke="url(#b-cyan)"/>
+            <path class="bpath" d="M120 130 C 210 130, 210 220, 300 220" stroke="url(#b-cyan)"/>
+            <path class="bpath" d="M480 130 C 540 130, 540 130, 590 130" stroke="url(#b-terra)"/>
+            <!-- input node -->
+            <g class="branch-node">
+              <rect x="8" y="108" width="112" height="44" rx="12" fill="#241C17"/>
+              <text x="64" y="135" text-anchor="middle" fill="#EFE3D8">inputs</text>
+            </g>
+            <!-- scenario nodes -->
+            <g class="branch-node">
+              <rect x="300" y="20" width="180" height="40" rx="11" fill="#FBEDE6" stroke="#EDB99F"/>
+              <text x="318" y="45" fill="#85351F">Base case</text>
+              <rect x="300" y="80" width="180" height="40" rx="11" fill="#FBEDE6" stroke="#EDB99F"/>
+              <text x="318" y="105" fill="#85351F">Stress tests</text>
+              <rect x="300" y="140" width="180" height="40" rx="11" fill="#E1F7FA" stroke="#7FDCE8"/>
+              <text x="318" y="165" fill="#085E68">Optimistic</text>
+              <rect x="300" y="200" width="180" height="40" rx="11" fill="#E1F7FA" stroke="#7FDCE8"/>
+              <text x="318" y="225" fill="#085E68">Combined stress</text>
+            </g>
+            <!-- output -->
+            <g class="branch-node">
+              <rect x="560" y="108" width="72" height="44" rx="12" fill="url(#b-terra)"/>
+              <text x="596" y="135" text-anchor="middle" fill="#fff">rank</text>
+            </g>
+          </svg>
+          <div class="grid grid-3" style="margin-top:26px;">
+            <div class="feat" data-reveal><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h4>Projections</h4><p>24-month revenue, break-even, LTV:CAC and margins for every scenario.</p></div></div>
+            <div class="feat" data-reveal data-delay="1"><div class="fi cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 17l-5.5 2.8 1-6.3L3 8.9 9 8z" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h4>Vulnerabilities</h4><p>Assumptions ranked by impact on break-even. Fragile ones get flagged.</p></div></div>
+            <div class="feat" data-reveal data-delay="2"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 10h8M8 14h5M21 12a9 9 0 1 1-3.6-7.2L21 4v5h-5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h4>AI narrative</h4><p>Executive summary and plain-English risk explanations (optional key).</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ACCESS METHODS ================= -->
+    <section class="section" id="methods" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow"><span class="dot"></span>Three ways in</span>
+          <h2>Pick your access method</h2>
+          <p class="lead">Each one is a full front door to the engine. Start with whichever fits your workflow — you can mix and match, and analyses are shared across all three.</p>
+        </div>
+        <div class="grid grid-3">
+          <a class="card method-card" href="cli.html" data-reveal>
+            <div class="m-top">
+              <span class="m-icon terra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v14H4z"/><path d="M8 10l3 3-3 3M13 16h4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="m-tag">no server</span>
+            </div>
+            <h3>Command line</h3>
+            <p>Run the whole pipeline in-process. Great for quick local runs, scripting, and CI. Zero extra dependencies.</p>
+            <span class="m-arrow">Open the CLI guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+          <a class="card method-card" href="api.html" data-reveal data-delay="1">
+            <div class="m-top">
+              <span class="m-icon mix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20" stroke-linecap="round"/></svg></span>
+              <span class="m-tag">http</span>
+            </div>
+            <h3>REST API</h3>
+            <p>Express server on port 3001 with optional API-key auth and service discovery. For web clients and integrations.</p>
+            <span class="m-arrow">Open the API guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+          <a class="card method-card" href="telegram.html" data-reveal data-delay="2">
+            <div class="m-top">
+              <span class="m-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 4L3 11l6 2 2 6 3-4 5 4 2-15z" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="m-tag">chat</span>
+            </div>
+            <h3>Telegram bot</h3>
+            <p>A guided, conversational walkthrough right in Telegram. Dependency-free long-polling; analyze on the go.</p>
+            <span class="m-arrow">Open the bot guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= QUICK START ================= -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="grid grid-2" style="align-items:center;gap:44px;">
+          <div data-reveal>
+            <span class="eyebrow cool"><span class="dot"></span>60-second start</span>
+            <h2 style="margin:16px 0 14px;">Clone, install, run.</h2>
+            <p class="lead">AI is optional — without a Gemini key you still get full numbers and a rule-based summary. Add the key to unlock narratives and chat.</p>
+            <div class="note warm" style="margin-top:24px;">
+              <svg class="n-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h.01" stroke-linecap="round"/></svg>
+              <p><strong>Deterministic by default.</strong> Everything runs offline; the AI layer only activates when <code>GEMINI_API_KEY</code> is set.</p>
+            </div>
+            <a class="btn btn-primary" href="setup.html" style="margin-top:26px;">Full setup guide
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <div data-reveal data-delay="1">
+            <div class="code-block">
+              <div class="code-head">
+                <span class="label"><span class="dot"></span>terminal</span>
+                <button class="copy-btn" data-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="cl">Copy</span></button>
+              </div>
+<pre><code><span class="tok-c"># 1. clone &amp; install</span>
+<span class="tok-k">git</span> clone https://github.com/postleo/breakpoint-agent.git
+<span class="tok-k">cd</span> breakpoint-agent
+<span class="tok-k">npm</span> install
+
+<span class="tok-c"># 2. configure (optional AI key)</span>
+<span class="tok-k">cp</span> .env.example .env
+
+<span class="tok-c"># 3. run it your way</span>
+<span class="tok-k">npm</span> run cli <span class="tok-f">--</span> example   <span class="tok-c"># CLI</span>
+<span class="tok-k">npm</span> start                <span class="tok-c"># REST API</span>
+<span class="tok-k">npm</span> run bot              <span class="tok-c"># Telegram</span></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="cta" data-reveal>
+          <span class="eyebrow cool" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:var(--cyan-200);"><span class="dot"></span>Ready when you are</span>
+          <h2 style="margin-top:18px;">Stop guessing which assumption is fragile.</h2>
+          <p>Feed BreakPoint your numbers and let it break them systematically. Choose a channel and run your first analysis in under a minute.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="cli.html">Start with the CLI</a>
+            <a class="btn btn-on-dark" href="api.html">Or use the API</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <button class="scroll-top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M6 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

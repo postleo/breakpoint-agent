@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REST API — BreakPoint Agent Docs</title>
+  <meta name="description" content="Use BreakPoint Agent over HTTP. Endpoints, optional API-key auth, request/response examples, and streaming chat." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="api">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <span class="blob c" style="width:300px;height:300px;top:-60px;right:5%;"></span>
+      <div class="container">
+        <div class="breadcrumb" data-reveal><a href="index.html">Docs</a> <span>/</span> <span>REST API</span></div>
+        <span class="eyebrow cool" data-reveal><span class="dot"></span>REST API</span>
+        <h1 data-reveal data-delay="1">Programmatic <span class="gradient-text">access</span></h1>
+        <p class="lead" data-reveal data-delay="2">An Express server on port 3001 with service discovery and optional API-key auth. Ideal for web clients, integrations, and anything that speaks HTTP.</p>
+        <div class="hero-badges" data-reveal data-delay="3">
+          <span class="badge-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" stroke-linecap="round"/></svg>Port 3001</span>
+          <span class="badge-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke-linecap="round"/></svg>Optional key auth</span>
+          <span class="badge-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h4l3 8 4-16 3 8h4" stroke-linecap="round" stroke-linejoin="round"/></svg>Streaming chat</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- START THE SERVER -->
+    <section class="section" style="padding-top:20px;">
+      <div class="container">
+        <div class="grid grid-2" style="align-items:center;gap:44px;">
+          <div data-reveal>
+            <span class="eyebrow"><span class="dot"></span>Boot it up</span>
+            <h2 style="margin:14px 0 12px;">Start the server</h2>
+            <p>Run in production or with auto-reload for development. It listens on <code>http://localhost:3001</code> (change with <code>PORT</code>).</p>
+            <div class="note" style="margin-top:20px;">
+              <svg class="n-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h.01" stroke-linecap="round"/></svg>
+              <p><code>/api/analyze</code> works without a Gemini key (deterministic). AI endpoints — <code>/api/chat</code> and <code>/api/ai/input-assist</code> — require <code>GEMINI_API_KEY</code>.</p>
+            </div>
+          </div>
+          <div data-reveal data-delay="1">
+            <div class="code-block">
+              <div class="code-head"><span class="label"><span class="dot"></span>terminal</span><button class="copy-btn" data-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="cl">Copy</span></button></div>
+<pre><code><span class="tok-k">npm</span> start        <span class="tok-c"># production</span>
+<span class="tok-k">npm</span> run dev      <span class="tok-c"># auto-reload (nodemon)</span>
+
+<span class="tok-c"># quick health check</span>
+<span class="tok-k">curl</span> localhost:3001/api/health</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENDPOINTS -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow cool"><span class="dot"></span>Surface</span>
+          <h2>Endpoints</h2>
+          <p>Hit <code>GET /</code> or <code>GET /api</code> any time for live service discovery listing every route.</p>
+        </div>
+        <div data-reveal>
+          <div class="endpoint"><span class="method-badge get">GET</span><span class="path">/ · /api</span><span class="desc">Service discovery</span></div>
+          <div class="endpoint"><span class="method-badge get">GET</span><span class="path">/api/health</span><span class="desc">Health check (always public)</span></div>
+          <div class="endpoint"><span class="method-badge post">POST</span><span class="path">/api/analyze</span><span class="desc">Run a full analysis</span></div>
+          <div class="endpoint"><span class="method-badge get">GET</span><span class="path">/api/analyze/:id</span><span class="desc">Fetch a completed analysis</span></div>
+          <div class="endpoint"><span class="method-badge get">GET</span><span class="path">/api/sessions</span><span class="desc">List saved analyses</span></div>
+          <div class="endpoint"><span class="method-badge get">GET</span><span class="path">/api/sessions/compare?ids=a,b</span><span class="desc">Compare two analyses</span></div>
+          <div class="endpoint"><span class="method-badge get">GET</span><span class="path">/api/vulnerabilities/:analysisId</span><span class="desc">Enriched vulnerabilities</span></div>
+          <div class="endpoint"><span class="method-badge post">POST</span><span class="path">/api/chat</span><span class="desc">Contextual Q&amp;A (supports streaming)</span></div>
+          <div class="endpoint"><span class="method-badge post">POST</span><span class="path">/api/ai/input-assist</span><span class="desc">AI suggestion for one field</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUTH -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="card" data-reveal style="padding:0;overflow:hidden;">
+          <div class="grid grid-2" style="gap:0;">
+            <div style="padding:36px 32px;">
+              <span class="eyebrow"><span class="dot"></span>Optional</span>
+              <h3 style="margin:14px 0 10px;">API-key authentication</h3>
+              <p style="font-size:0.97rem;">Leave <code>API_KEY</code> unset and the API is open — perfect for local dev. Set it and every <code>/api</code> request (except health) must present the key.</p>
+              <ul style="display:grid;gap:10px;margin-top:18px;">
+                <li class="feat"><div class="fi" style="width:30px;height:30px;border-radius:8px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="width:15px;height:15px;"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="font-size:.93rem;">Header <code>x-api-key: &lt;key&gt;</code></div></li>
+                <li class="feat"><div class="fi" style="width:30px;height:30px;border-radius:8px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="width:15px;height:15px;"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="font-size:.93rem;">Or <code>Authorization: Bearer &lt;key&gt;</code></div></li>
+                <li class="feat"><div class="fi" style="width:30px;height:30px;border-radius:8px;background:var(--terra-50);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="width:15px;height:15px;"><path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/></svg></div><div style="font-size:.93rem;">Missing key → <code>401</code> · wrong key → <code>403</code></div></li>
+              </ul>
+            </div>
+            <div style="padding:36px 32px;background:var(--dark);">
+              <div class="code-block" style="box-shadow:none;margin:0;border:none;">
+                <div class="code-head" style="background:var(--dark-3);"><span class="label"><span class="dot"></span>with auth enabled</span><button class="copy-btn" data-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="cl">Copy</span></button></div>
+<pre><code><span class="tok-k">curl</span> localhost:3001/api/sessions <span class="tok-p">\</span>
+  <span class="tok-f">-H</span> <span class="tok-s">"x-api-key: your-key"</span></code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REQUEST/RESPONSE EXAMPLES -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow cool"><span class="dot"></span>In practice</span>
+          <h2>Request &amp; response</h2>
+          <p>Note: inputs are nested under <code>inputs</code>, <code>confidence</code> is optional, and <code>monthlyChurn</code> is a percent (<code>5</code> = 5%).</p>
+        </div>
+
+        <div class="tabs" data-reveal>
+          <div class="tab-nav">
+            <span class="tab-indicator"></span>
+            <button class="tab-btn active">Analyze</button>
+            <button class="tab-btn">Fetch result</button>
+            <button class="tab-btn">Chat</button>
+            <button class="tab-btn">Streaming</button>
+          </div>
+          <div class="tab-panels">
+            <!-- Analyze -->
+            <div class="tab-panel active">
+              <div class="code-block">
+                <div class="code-head"><span class="label"><span class="dot"></span>POST /api/analyze</span><button class="copy-btn" data-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="cl">Copy</span></button></div>
+<pre><code><span class="tok-k">curl</span> <span class="tok-f">-X</span> POST http://localhost:3001/api/analyze <span class="tok-p">\</span>
+  <span class="tok-f">-H</span> <span class="tok-s">"Content-Type: application/json"</span> <span class="tok-p">\</span>
+  <span class="tok-f">-d</span> <span class="tok-s">'{
+    "inputs": {
+      "businessType": "saas",
+      "pricing": 49,
+      "monthlyChurn": 5,
+      "cac": 200,
+      "fixedCosts": 15000,
+      "monthlyNewCustomers": 50,
+      "currentRunway": 12
+    },
+    "confidence": { "monthlyChurn": "low" }
+  }'</span></code></pre>
+              </div>
+              <div class="code-block" style="margin-top:12px;">
+                <div class="code-head"><span class="label"><span class="dot" style="background:var(--cyan-400);"></span>response</span></div>
+<pre><code>{ <span class="tok-key">"success"</span>: <span class="tok-k">true</span>, <span class="tok-key">"data"</span>: {
+  <span class="tok-key">"analysisId"</span>: <span class="tok-s">"analysis-..."</span>,
+  <span class="tok-key">"status"</span>: <span class="tok-s">"completed"</span>,
+  <span class="tok-key">"scenarioCount"</span>: <span class="tok-n">10</span>
+} }</code></pre>
+              </div>
+            </div>
+            <!-- Fetch -->
+            <div class="tab-panel">
+              <p style="margin-bottom:14px;">Fetch the full result — scenarios, projections, vulnerabilities, and summary.</p>
+              <div class="code-block">
+                <div class="code-head"><span class="label"><span class="dot"></span>GET /api/analyze/:id</span><button class="copy-btn" data-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="cl">Copy</span></button></div>
+<pre><code><span class="tok-k">curl</span> http://localhost:3001/api/analyze/analysis-1699999999999-abc123</code></pre>
+              </div>
+            </div>
+            <!-- Chat -->
+            <div class="tab-panel">
+              <p style="margin-bottom:14px;">Ask a question grounded in a specific analysis. Requires <code>GEMINI_API_KEY</code>.</p>
+              <div class="code-block">
+                <div class="code-head"><span class="label"><span class="dot"></span>POST /api/chat</span><button class="copy-btn" data-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="cl">Copy</span></button></div>
+<pre><code><span class="tok-k">curl</span> <span class="tok-f">-X</span> POST http://localhost:3001/api/chat <span class="tok-p">\</span>
+  <span class="tok-f">-H</span> <span class="tok-s">"Content-Type: application/json"</span> <span class="tok-p">\</span>
+  <span class="tok-f">-d</span> <span class="tok-s">'{
+    "message": "What is my biggest risk?",
+    "analysisId": "analysis-1699999999999-abc123"
+  }'</span></code></pre>
+              </div>
+            </div>
+            <!-- Streaming -->
+            <div class="tab-panel">
+              <p style="margin-bottom:14px;">Add <code>"streaming": true</code> for a Server-Sent Events response. Chunks arrive as <code>data:</code> lines, ending with <code>data: [DONE]</code>.</p>
+              <div class="code-block">
+                <div class="code-head"><span class="label"><span class="dot" style="background:var(--cyan-400);"></span>SSE stream</span></div>
+<pre><code>data: {<span class="tok-key">"text"</span>: <span class="tok-s">"Your biggest risk is "</span>}
+data: {<span class="tok-key">"text"</span>: <span class="tok-s">"pricing sensitivity..."</span>}
+data: [DONE]</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEXT -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="cta" data-reveal>
+          <h2 style="color:#fff;">Building a UI or a bot?</h2>
+          <p>The API pairs naturally with the CLI for scripting and the Telegram bot for conversational access.</p>
+          <div class="btn-row">
+            <a class="btn btn-cyan" href="reference.html">See the input reference</a>
+            <a class="btn btn-on-dark" href="telegram.html">Telegram guide</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <button class="scroll-top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M6 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

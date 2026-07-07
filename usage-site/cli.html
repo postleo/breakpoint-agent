@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLI — BreakPoint Agent Docs</title>
+  <meta name="description" content="Run BreakPoint Agent from the command line. Commands, three ways to provide inputs, and worked examples." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="cli">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <span class="blob t" style="width:280px;height:280px;top:-50px;right:4%;"></span>
+      <div class="container">
+        <div class="breadcrumb" data-reveal><a href="index.html">Docs</a> <span>/</span> <span>CLI</span></div>
+        <span class="eyebrow" data-reveal><span class="dot"></span>Command line</span>
+        <h1 data-reveal data-delay="1">The <span class="gradient-text">fastest</span> way in</h1>
+        <p class="lead" data-reveal data-delay="2">The CLI runs the full pipeline in-process — no server, no extra dependencies. It works offline in deterministic mode, and lights up AI narratives automatically when a Gemini key is present.</p>
+        <div class="hero-badges" data-reveal data-delay="3">
+          <span class="badge-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v14H4z"/><path d="M8 10l3 3-3 3" stroke-linecap="round" stroke-linejoin="round"/></svg>In-process</span>
+          <span class="badge-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20" stroke-linecap="round"/></svg>Zero new deps</span>
+          <span class="badge-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3v18M5 12h14l-4-4M19 12l-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>Pipe-friendly JSON</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- RUN IT -->
+    <section class="section" style="padding-top:20px;">
+      <div class="container">
+        <div class="grid grid-2" style="align-items:center;gap:44px;">
+          <div data-reveal>
+            <span class="eyebrow cool"><span class="dot"></span>Three ways to run</span>
+            <h2 style="margin:14px 0 12px;">Invoke the CLI</h2>
+            <p>Use the npm script, call the file directly, or link it globally so <code>breakpoint</code> works anywhere.</p>
+            <div class="note" style="margin-top:20px;">
+              <svg class="n-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h.01" stroke-linecap="round"/></svg>
+              <p>With <code>npm run cli</code>, put <code>--</code> before your arguments so npm passes them through to the command.</p>
+            </div>
+          </div>
+          <div data-reveal data-delay="1">
+            <div class="code-block">
+              <div class="code-head"><span class="label"><span class="dot"></span>terminal</span><button class="copy-btn" data-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="cl">Copy</span></button></div>
+<pre><code><span class="tok-c"># via npm script</span>
+<span class="tok-k">npm</span> run cli <span class="tok-f">--</span> &lt;command&gt; [options]
+
+<span class="tok-c"># directly</span>
+<span class="tok-k">node</span> cli/breakpoint.js &lt;command&gt;
+
+<span class="tok-c"># link globally, then:</span>
+<span class="tok-k">npm</span> link
+<span class="tok-k">breakpoint</span> &lt;command&gt; [options]</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMAND REFERENCE -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow"><span class="dot"></span>Reference</span>
+          <h2>Commands</h2>
+          <p>Everything the CLI can do. Add <code>--json</code> for raw output or <code>--no-ai</code> to skip narratives even with a key.</p>
+        </div>
+        <div class="cmd-list">
+          <div class="cmd" data-reveal><span class="c-name">analyze</span><span class="c-desc">Run a full analysis (see the three input methods below)</span></div>
+          <div class="cmd" data-reveal><span class="c-name">example</span><span class="c-desc">Run a ready-made SaaS example — the quickest way to see output</span></div>
+          <div class="cmd" data-reveal><span class="c-name">sessions</span><span class="c-desc">List saved analyses</span></div>
+          <div class="cmd" data-reveal><span class="c-name">show &lt;id&gt;</span><span class="c-desc">Show a saved analysis — add <code>--scenarios</code> for the full table</span></div>
+          <div class="cmd" data-reveal><span class="c-name">chat &lt;id&gt; "&lt;q&gt;"</span><span class="c-desc">Ask a follow-up about an analysis (requires <code>GEMINI_API_KEY</code>)</span></div>
+          <div class="cmd" data-reveal><span class="c-name">health [--test]</span><span class="c-desc">Show CLI/AI status; <code>--test</code> pings Gemini</span></div>
+          <div class="cmd" data-reveal><span class="c-name">help</span><span class="c-desc">Built-in help listing every input field</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INPUT METHODS TABS -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow cool"><span class="dot"></span>Feeding inputs</span>
+          <h2>Three ways to run <code>analyze</code></h2>
+          <p>Pick whichever fits the moment — quick flags, a guided walkthrough, or a reusable JSON file.</p>
+        </div>
+
+        <div class="tabs" data-reveal>
+          <div class="tab-nav">
+            <span class="tab-indicator"></span>
+            <button class="tab-btn active">Flags</button>
+            <button class="tab-btn">Interactive</button>
+            <button class="tab-btn">JSON file</button>
+          </div>
+          <div class="tab-panels">
+            <!-- Flags -->
+            <div class="tab-panel active">
+              <p style="margin-bottom:14px;">One flag per field. Great for scripts and one-liners.</p>
+              <div class="code-block">
+                <div class="code-head"><span class="label"><span class="dot"></span>terminal</span><button class="copy-btn" data-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="cl">Copy</span></button></div>
+<pre><code><span class="tok-k">node</span> cli/breakpoint.js analyze <span class="tok-p">\</span>
+  <span class="tok-f">--businessType</span> saas <span class="tok-f">--pricing</span> <span class="tok-n">49</span> <span class="tok-f">--monthlyChurn</span> <span class="tok-n">5</span> <span class="tok-p">\</span>
+  <span class="tok-f">--cac</span> <span class="tok-n">200</span> <span class="tok-f">--fixedCosts</span> <span class="tok-n">15000</span> <span class="tok-f">--variableCostPerUnit</span> <span class="tok-n">5</span> <span class="tok-p">\</span>
+  <span class="tok-f">--monthlyNewCustomers</span> <span class="tok-n">50</span> <span class="tok-f">--billingCycle</span> monthly <span class="tok-f">--currentRunway</span> <span class="tok-n">12</span></code></pre>
+              </div>
+            </div>
+            <!-- Interactive -->
+            <div class="tab-panel">
+              <p style="margin-bottom:14px;">A guided prompt for each field — press Enter to accept defaults.</p>
+              <div class="code-block">
+                <div class="code-head"><span class="label"><span class="dot"></span>terminal</span><button class="copy-btn" data-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="cl">Copy</span></button></div>
+<pre><code><span class="tok-k">node</span> cli/breakpoint.js analyze <span class="tok-f">-i</span>
+
+<span class="tok-c"># Business type * (saas): </span>saas
+<span class="tok-c"># Price per customer ($) * : </span><span class="tok-n">49</span>
+<span class="tok-c"># Monthly churn (%) * : </span><span class="tok-n">5</span>
+<span class="tok-c"># ...answer each field, then the analysis runs</span></code></pre>
+              </div>
+            </div>
+            <!-- File -->
+            <div class="tab-panel">
+              <p style="margin-bottom:14px;">Load inputs from JSON — a raw inputs object, or a <code>{ inputs, confidence }</code> envelope.</p>
+              <div class="code-block">
+                <div class="code-head"><span class="label"><span class="dot"></span>my-model.json</span><button class="copy-btn" data-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="cl">Copy</span></button></div>
+<pre><code>{
+  <span class="tok-key">"inputs"</span>: {
+    <span class="tok-key">"businessType"</span>: <span class="tok-s">"saas"</span>,
+    <span class="tok-key">"pricing"</span>: <span class="tok-n">49</span>,
+    <span class="tok-key">"monthlyChurn"</span>: <span class="tok-n">5</span>,
+    <span class="tok-key">"cac"</span>: <span class="tok-n">200</span>,
+    <span class="tok-key">"fixedCosts"</span>: <span class="tok-n">15000</span>,
+    <span class="tok-key">"monthlyNewCustomers"</span>: <span class="tok-n">50</span>
+  },
+  <span class="tok-key">"confidence"</span>: { <span class="tok-key">"monthlyChurn"</span>: <span class="tok-s">"low"</span> }
+}</code></pre>
+              </div>
+              <div class="code-block" style="margin-top:12px;">
+                <div class="code-head"><span class="label"><span class="dot"></span>terminal</span><button class="copy-btn" data-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="cl">Copy</span></button></div>
+<pre><code><span class="tok-k">node</span> cli/breakpoint.js analyze <span class="tok-f">--file</span> my-model.json</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKED EXAMPLE FLOW -->
+    <section class="section" style="padding-top:0;">
+      <div class="container narrow">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow"><span class="dot"></span>A typical session</span>
+          <h2>From zero to insight</h2>
+          <p>A common flow: run the example, list sessions, reopen one, then ask a follow-up.</p>
+        </div>
+        <div class="steps">
+          <span class="progress-line"></span>
+          <div class="step" data-reveal>
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <h3>Run the built-in example</h3>
+              <p>The quickest way to see a full analysis with no inputs of your own.</p>
+              <div class="code-block"><div class="code-head"><span class="label"><span class="dot"></span>terminal</span><button class="copy-btn" data-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="cl">Copy</span></button></div><pre><code><span class="tok-k">node</span> cli/breakpoint.js example</code></pre></div>
+            </div>
+          </div>
+          <div class="step" data-reveal>
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <h3>List what you've saved</h3>
+              <p>Every analysis is persisted and shared across all channels.</p>
+              <div class="code-block"><div class="code-head"><span class="label"><span class="dot"></span>terminal</span><button class="copy-btn" data-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="cl">Copy</span></button></div><pre><code><span class="tok-k">node</span> cli/breakpoint.js sessions</code></pre></div>
+            </div>
+          </div>
+          <div class="step" data-reveal>
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <h3>Reopen with the scenario table</h3>
+              <div class="code-block"><div class="code-head"><span class="label"><span class="dot"></span>terminal</span><button class="copy-btn" data-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="cl">Copy</span></button></div><pre><code><span class="tok-k">node</span> cli/breakpoint.js show analysis-1699999999999-abc123 <span class="tok-f">--scenarios</span></code></pre></div>
+            </div>
+          </div>
+          <div class="step" data-reveal>
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <h3>Ask a follow-up <span class="tag">needs AI key</span></h3>
+              <p>Chat is grounded in that specific analysis.</p>
+              <div class="code-block"><div class="code-head"><span class="label"><span class="dot"></span>terminal</span><button class="copy-btn" data-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="cl">Copy</span></button></div><pre><code><span class="tok-k">node</span> cli/breakpoint.js chat analysis-1699999999999-abc123 <span class="tok-s">"What's my single biggest risk?"</span></code></pre></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="note warm" data-reveal style="margin-top:34px;">
+          <svg class="n-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l6-6-6-6M12 19h8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p><strong>Scripting?</strong> Pipe machine-readable output anywhere with <code>--json</code>: <code>node cli/breakpoint.js analyze --file my-model.json --json &gt; result.json</code></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEXT -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="cta" data-reveal>
+          <h2 style="color:#fff;">Prefer HTTP or chat?</h2>
+          <p>The same commands map cleanly to the REST API and the Telegram bot.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="api.html">REST API guide</a>
+            <a class="btn btn-on-dark" href="telegram.html">Telegram guide</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <button class="scroll-top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M6 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

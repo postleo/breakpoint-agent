@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Setup — BreakPoint Agent Docs</title>
+  <meta name="description" content="Install BreakPoint Agent, configure your environment, and understand which variables each access method needs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="setup">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <span class="blob t" style="width:260px;height:260px;top:-40px;right:6%;"></span>
+      <div class="container">
+        <div class="breadcrumb" data-reveal><a href="index.html">Docs</a> <span>/</span> <span>Setup</span></div>
+        <span class="eyebrow" data-reveal><span class="dot"></span>Shared foundation</span>
+        <h1 data-reveal data-delay="1">Set up once, <span class="gradient-text">run anywhere</span></h1>
+        <p class="lead" data-reveal data-delay="2">All three access methods share the same install and configuration. Do this once and the CLI, REST API, and Telegram bot are all ready.</p>
+        <div class="hero-badges" data-reveal data-delay="3">
+          <span class="badge-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Node.js 18+</span>
+          <span class="badge-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>~1 minute</span>
+          <span class="badge-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>AI key optional</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP FLOW -->
+    <section class="section" style="padding-top:24px;">
+      <div class="container narrow">
+        <div class="section-head" data-reveal>
+          <h2>Step-by-step</h2>
+          <p>Three commands and one file. That's the whole setup.</p>
+        </div>
+
+        <div class="steps">
+          <span class="progress-line"></span>
+
+          <div class="step" data-reveal>
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <h3>Install dependencies</h3>
+              <p>Clone the repository and install the (minimal) npm packages: express, cors, dotenv and the Gemini SDK.</p>
+              <div class="code-block">
+                <div class="code-head"><span class="label"><span class="dot"></span>terminal</span><button class="copy-btn" data-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="cl">Copy</span></button></div>
+<pre><code><span class="tok-k">git</span> clone https://github.com/postleo/breakpoint-agent.git
+<span class="tok-k">cd</span> breakpoint-agent
+<span class="tok-k">npm</span> install</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step" data-reveal>
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <h3>Create your environment file</h3>
+              <p>Copy the example env file. You can leave every value blank to start — the app runs in deterministic mode until you add keys.</p>
+              <div class="code-block">
+                <div class="code-head"><span class="label"><span class="dot"></span>terminal</span><button class="copy-btn" data-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="cl">Copy</span></button></div>
+<pre><code><span class="tok-k">cp</span> .env.example .env</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step" data-reveal>
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <h3>Add keys as needed <span class="tag">optional</span></h3>
+              <p>Only fill in what a given channel needs (see the table below). For example, the Telegram bot needs <code>TELEGRAM_BOT_TOKEN</code>; chat everywhere needs <code>GEMINI_API_KEY</code>.</p>
+              <div class="code-block">
+                <div class="code-head"><span class="label"><span class="dot"></span>.env</span><button class="copy-btn" data-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="cl">Copy</span></button></div>
+<pre><code><span class="tok-key">GEMINI_API_KEY</span>=your-gemini-api-key-here
+<span class="tok-key">PORT</span>=<span class="tok-n">3001</span>
+<span class="tok-key">API_KEY</span>=
+<span class="tok-key">TELEGRAM_BOT_TOKEN</span>=</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step" data-reveal>
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <h3>Launch a channel</h3>
+              <p>Pick whichever front door suits you. Each command is independent.</p>
+              <div class="grid grid-3" style="gap:12px;margin-top:4px;">
+                <a href="cli.html" class="cmd" style="grid-template-columns:1fr;text-align:left;"><span class="c-name">npm run cli -- example</span><span class="c-desc">Command line</span></a>
+                <a href="api.html" class="cmd" style="grid-template-columns:1fr;text-align:left;"><span class="c-name">npm start</span><span class="c-desc">REST API</span></a>
+                <a href="telegram.html" class="cmd" style="grid-template-columns:1fr;text-align:left;"><span class="c-name">npm run bot</span><span class="c-desc">Telegram bot</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENV REFERENCE -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow cool"><span class="dot"></span>Configuration</span>
+          <h2>Environment variables</h2>
+          <p>Every variable and which channel it belongs to. Nothing here is required to get a first analysis running.</p>
+        </div>
+        <div class="table-wrap" data-reveal>
+          <table>
+            <thead><tr><th>Variable</th><th>Needed for</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td><code>GEMINI_API_KEY</code></td><td>AI features (all channels)</td><td>Without it, analyses still run in <strong>deterministic mode</strong>. AI summaries, vulnerability narratives, and chat need it.</td></tr>
+              <tr><td><code>PORT</code></td><td>REST API</td><td>Defaults to <code>3001</code>.</td></tr>
+              <tr><td><code>NODE_ENV</code></td><td>REST API</td><td><code>development</code> or <code>production</code>.</td></tr>
+              <tr><td><code>CLIENT_URL</code></td><td>REST API</td><td>CORS origin. Default <code>http://localhost:5173</code>.</td></tr>
+              <tr><td><code>API_KEY</code></td><td>REST API <span class="req-pill no">optional</span></td><td>If set, every <code>/api</code> request must send the key. Comma-separate to allow several. Blank = open.</td></tr>
+              <tr><td><code>TELEGRAM_BOT_TOKEN</code></td><td>Telegram bot</td><td>Get one from <a href="https://t.me/BotFather" target="_blank" rel="noopener" style="color:var(--terra-600);font-weight:600;">@BotFather</a>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI OPTIONAL EXPLAINER -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="card" data-reveal style="padding:0;overflow:hidden;">
+          <div class="grid grid-2" style="gap:0;">
+            <div style="padding:38px 34px;">
+              <span class="eyebrow"><span class="dot"></span>Two modes</span>
+              <h3 style="margin:14px 0 10px;">Deterministic vs. AI-enhanced</h3>
+              <p style="font-size:0.97rem;">The engine always computes the hard numbers — scenarios, projections, break-even, LTV:CAC, and vulnerability rankings. The <strong>AI layer</strong> sits on top and adds language: an executive summary, plain-English risk explanations, and follow-up chat.</p>
+              <div class="note warm" style="margin-top:22px;">
+                <svg class="n-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h.01" stroke-linecap="round"/></svg>
+                <p>Set <code>GEMINI_API_KEY</code> to switch from deterministic to AI-enhanced output. Everything else stays identical.</p>
+              </div>
+            </div>
+            <div style="padding:38px 34px;background:var(--cream-2);border-left:1px solid var(--line);">
+              <h4 style="font-family:var(--font-mono);font-size:0.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:18px;">Without a key you still get</h4>
+              <ul style="display:grid;gap:12px;">
+                <li class="feat"><div class="fi cyan" style="width:32px;height:32px;border-radius:9px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="width:16px;height:16px;"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><strong style="color:var(--ink);">10–15 scenarios</strong> with full 24-month projections</div></li>
+                <li class="feat"><div class="fi cyan" style="width:32px;height:32px;border-radius:9px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="width:16px;height:16px;"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><strong style="color:var(--ink);">Break-even &amp; LTV:CAC</strong> for each scenario</div></li>
+                <li class="feat"><div class="fi cyan" style="width:32px;height:32px;border-radius:9px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="width:16px;height:16px;"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><strong style="color:var(--ink);">Ranked vulnerabilities</strong> + a rule-based summary</div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:44px;" data-reveal>
+          <p class="lead" style="margin-bottom:20px;">Set up? Head to your channel of choice.</p>
+          <div class="pill-nav" style="justify-content:center;">
+            <a href="cli.html">→ CLI guide</a>
+            <a href="api.html">→ API guide</a>
+            <a href="telegram.html">→ Telegram guide</a>
+            <a href="reference.html">→ Input reference</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <button class="scroll-top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M6 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
