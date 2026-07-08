@@ -4,7 +4,7 @@
    Works over file:// (no fetch) — pure DOM injection.
    ============================================================ */
 (function () {
-  const REPO = 'https://github.com/postleo/breakpoint-agent';
+  const REPO = 'https://github.com/devbydeni/breakpoint-agent';
 
   const NAV = [
     { href: 'index.html', label: 'Home', page: 'home' },

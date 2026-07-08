@@ -88,7 +88,7 @@ utils/                 # Financial formulas
 
 ```bash
 # Clone
-git clone https://github.com/postleo/breakpoint-agent.git
+git clone https://github.com/devbydeni/breakpoint-agent.git
 cd breakpoint-agent
 
 # Configure
